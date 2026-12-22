@@ -990,6 +990,7 @@
   function syncScrollLock() {
     const modalOpen = !privacyModal.hidden;
     document.body.classList.toggle('no-scroll', menuOpen || modalOpen);
+    refreshMobileCta();
   }
 
   function setMenu(open, restoreFocus) {
@@ -1579,7 +1580,53 @@
     resizeTimer = window.setTimeout(refreshFaqHeights, 150);
   });
 
-  // ---------- 9. Privacy Modal, Cookies & GA4 (consent-gated) ----------
+  // ---------- 9. Mobile Sticky CTA ----------
+  const mobileCta = $('#mobileCta');
+  const mobileCtaHero = $('.hero');
+  const mobileCtaBooking = $('#pomiar');
+  const mobileCtaFooter = $('.site-footer');
+  let mobileCtaShown = false;
+  let mobileCtaTicking = false;
+
+  function refreshMobileCta() {
+    if (!mobileCta) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const heroBottom = mobileCtaHero ? mobileCtaHero.getBoundingClientRect().bottom : 0;
+    const bookingRect = mobileCtaBooking ? mobileCtaBooking.getBoundingClientRect() : null;
+    const footerRect = mobileCtaFooter ? mobileCtaFooter.getBoundingClientRect() : null;
+    const bookingInView = bookingRect ? bookingRect.top < vh && bookingRect.bottom > 0 : false;
+    const footerInView = footerRect ? footerRect.top < vh : false;
+    const cookieEl = document.getElementById('cookieBar');
+    const cookieOpen = cookieEl ? !cookieEl.hidden : false;
+
+    const shouldShow =
+      window.innerWidth <= 680 &&
+      heroBottom < vh * 0.4 &&
+      !bookingInView &&
+      !footerInView &&
+      !cookieOpen &&
+      !menuOpen &&
+      privacyModal.hidden;
+
+    if (shouldShow === mobileCtaShown) return;
+    mobileCtaShown = shouldShow;
+    mobileCta.classList.toggle('is-visible', shouldShow);
+    mobileCta.setAttribute('aria-hidden', String(!shouldShow));
+    if ('inert' in mobileCta) mobileCta.inert = !shouldShow;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (mobileCtaTicking) return;
+    mobileCtaTicking = true;
+    window.requestAnimationFrame(() => {
+      mobileCtaTicking = false;
+      refreshMobileCta();
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', refreshMobileCta);
+
+  // ---------- 10. Privacy Modal, Cookies & GA4 (consent-gated) ----------
   const cookieBar = $('#cookieBar');
   const cookieAcceptBtn = $('#cookieAcceptBtn');
   const cookieNecessaryBtn = $('#cookieNecessaryBtn');
@@ -1667,25 +1714,29 @@
   } else if (savedConsent === 'all') {
     loadGA4();
   }
+  refreshMobileCta();
 
   cookieAcceptBtn.addEventListener('click', () => {
     storageSet(STORAGE_KEYS.consent, 'all');
     cookieBar.hidden = true;
+    refreshMobileCta();
     loadGA4();
   });
 
   cookieNecessaryBtn.addEventListener('click', () => {
     storageSet(STORAGE_KEYS.consent, 'necessary');
     cookieBar.hidden = true;
+    refreshMobileCta();
     disableGA4();
   });
 
   $('#openCookieSettingsBtn').addEventListener('click', () => {
     cookieBar.hidden = false;
+    refreshMobileCta();
     cookieNecessaryBtn.focus({ preventScroll: true });
   });
 
-  // ---------- 10. Init ----------
+  // ---------- 11. Init ----------
   const urlLang = new URLSearchParams(window.location.search).get('lang');
   const savedLang = storageGet(STORAGE_KEYS.lang);
   const initialLang = TRANSLATIONS[urlLang] ? urlLang : (TRANSLATIONS[savedLang] ? savedLang : 'pl');

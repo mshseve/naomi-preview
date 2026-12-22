@@ -145,11 +145,14 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -547,6 +550,7 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -1521,10 +1525,13 @@ textarea {
 
 .form-input {
   width: 100%;
+  min-height: 48px;
   padding: 12px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
-  font-size: 14px;
+  /* 16px prevents iOS Safari from auto-zooming the viewport on focus */
+  font-size: 16px;
+  line-height: 1.4;
   color: var(--text);
   outline: none;
   color-scheme: dark;
@@ -1556,7 +1563,7 @@ textarea {
 
 .form-textarea {
   resize: vertical;
-  min-height: 86px;
+  min-height: 104px;
 }
 
 .rodo-wrap {
@@ -1966,13 +1973,19 @@ textarea {
 }
 
 .modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px -6px 0;
   background: transparent;
   border: 0;
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0 4px;
+  padding: 0;
   transition: color 0.25s;
 }
 
@@ -2255,5 +2268,282 @@ textarea {
 
   .booking-form-wrap {
     padding: 20px 16px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE UX & CROSS-BROWSER
+   Touch targets, iOS safe areas, sticky mobile CTA, no sticky hover on touch.
+   ========================================================================== */
+
+/* Prevent tap-highlight flash and remove tap delay on controls */
+a,
+button,
+input,
+select,
+textarea,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Mobile sticky CTA (rendered only on small screens; hidden until JS shows it) */
+.mobile-cta {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(9, 9, 11, 0.92);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    transform: translateY(110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.5s var(--ease-arch), opacity 0.35s var(--ease-arch), visibility 0s linear 0.5s;
+  }
+
+  .mobile-cta.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.5s var(--ease-arch), opacity 0.35s var(--ease-arch), visibility 0s linear 0s;
+  }
+
+  .mobile-cta .btn {
+    min-height: 46px;
+    padding: 13px 14px;
+    font-size: 13px;
+  }
+
+  .mobile-cta .mobile-cta-main {
+    flex: 1 1 auto;
+  }
+
+  .mobile-cta .mobile-cta-wa {
+    flex: 0 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Extra safety: never cover the mobile drawer or the privacy modal */
+  body.no-scroll .mobile-cta {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Comfortable controls inside the mobile drawer */
+  .mobile-drawer .lang-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .text-link {
+    padding: 8px 0;
+  }
+
+  .footer-links {
+    gap: 8px 20px;
+  }
+
+  .cookie-actions .btn-sm {
+    min-height: 44px;
+  }
+}
+
+/* Comfortable touch targets on touch devices and small screens */
+@media (pointer: coarse), (max-width: 680px) {
+  .mode-btn,
+  .time-pill {
+    min-height: 44px;
+  }
+
+  .step-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .step-val {
+    min-width: 44px;
+    font-size: 15px;
+  }
+
+  .channel-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Touch devices: neutralise :hover states that would otherwise stick after a tap */
+@media (hover: none) {
+  .btn-primary:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+
+  .lang-btn:hover {
+    color: var(--text-muted);
+  }
+
+  .lang-btn.is-active:hover {
+    color: var(--bg);
+  }
+
+  .system-item:hover {
+    background: transparent;
+  }
+
+  .system-item.is-active:hover {
+    background: var(--bg-panel);
+  }
+
+  .segment-btn:hover {
+    border-color: var(--border);
+  }
+
+  .segment-btn.is-active:hover {
+    border-color: var(--accent);
+  }
+
+  .step-btn:hover {
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .mode-btn:hover {
+    color: var(--text-muted);
+  }
+
+  .mode-btn.is-active:hover {
+    color: var(--accent);
+  }
+
+  .time-pill:hover {
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  .time-pill.is-active:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .channel-link:hover {
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  .zone-cell:hover {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .zone-cell.is-selected:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .zone-cell:hover .zone-num {
+    color: var(--text-subtle);
+  }
+
+  .zone-cell.is-selected:hover .zone-num {
+    color: var(--accent);
+  }
+
+  .faq-q:hover {
+    color: var(--text);
+  }
+
+  .process-step:hover {
+    background: var(--bg);
+  }
+
+  .mobile-nav a:hover {
+    color: inherit;
+    border-color: var(--border);
+  }
+
+  .mobile-nav .mobile-nav-cta:hover {
+    color: var(--accent);
+    border-color: rgba(216, 195, 158, 0.35);
+  }
+
+  .mobile-contact-link:hover,
+  .footer-col a:hover {
+    color: var(--text-muted);
+  }
+
+  .text-link:hover {
+    color: var(--text-muted);
+  }
+
+  .inline-link:hover {
+    color: var(--accent);
+    text-decoration-color: rgba(216, 195, 158, 0.4);
+  }
+
+  .arch-media:hover .arch-img {
+    transform: none;
+  }
+
+  .modal-close:hover {
+    color: var(--text-muted);
+  }
+
+  .header-phone:hover {
+    color: var(--text-muted);
+  }
+
+  .nav-links a:hover {
+    color: var(--text-muted);
+  }
+
+  .nav-links a:hover::after {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-cta,
+  .mobile-cta.is-visible {
+    transition: none;
   }
 }

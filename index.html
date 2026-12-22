@@ -6,6 +6,7 @@
   <title>Sufity napinane Warszawa — montaż pod klucz | Naomi</title>
   <meta name="description" content="Sufity napinane w Warszawie — montaż pod klucz od 100 zł/m² brutto. Linie LED, szynoprzewody 48V, ukryte karnisze. 15 lat gwarancji. Bezpłatny pomiar.">
   <meta name="theme-color" content="#09090B">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="author" content="NAOMI sp. z o.o.">
 
@@ -855,11 +856,11 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="clientName" class="form-label" data-i18n="form.nameLabel">Imię lub firma *</label>
-                  <input type="text" id="clientName" name="name" class="form-input" required autocomplete="name" placeholder="Jan Kowalski" data-i18n-placeholder="form.namePlaceholder">
+                  <input type="text" id="clientName" name="name" class="form-input" required autocomplete="name" autocapitalize="words" placeholder="Jan Kowalski" data-i18n-placeholder="form.namePlaceholder">
                 </div>
                 <div class="form-group">
                   <label for="clientPhone" class="form-label" data-i18n="form.phoneLabel">Telefon / WhatsApp *</label>
-                  <input type="tel" id="clientPhone" name="phone" class="form-input" required autocomplete="tel" placeholder="+48 500 000 000">
+                  <input type="tel" id="clientPhone" name="phone" class="form-input" required inputmode="tel" autocomplete="tel" placeholder="+48 500 000 000">
                 </div>
               </div>
 
@@ -1176,6 +1177,12 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile sticky CTA: appears after the hero on small screens; hidden on booking/footer/cookie/menu/modal -->
+  <div class="mobile-cta" id="mobileCta" aria-hidden="true" inert>
+    <a href="#pomiar" class="btn btn-primary mobile-cta-main" data-i18n="mobile.cta">Bezpłatny pomiar →</a>
+    <a href="https://wa.me/48533413149" target="_blank" rel="noopener noreferrer" class="btn btn-outline mobile-cta-wa">WhatsApp ↗</a>
+  </div>
 
   <!-- RODO / Privacy Modal -->
   <div class="modal-backdrop" id="privacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
