@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://mshseve.github.io/naomi-preview/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mshseve.github.io/naomi-preview/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mshseve.github.io/naomi-preview/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mshseve.github.io/naomi-preview/?lang=ua"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mshseve.github.io/naomi-preview/"/>
+    <image:image>
+      <image:loc>https://mshseve.github.io/naomi-preview/assets/hero-ceiling.jpg</image:loc>
+      <image:title>Sufity napinane w Warszawie — salon z linią LED i szynoprzewodem magnetycznym</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mshseve.github.io/naomi-preview/assets/detail-curtain-led.jpg</image:loc>
+      <image:title>Ukryta wnęka karniszowa z profilem cienia i ciepłym światłem LED</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mshseve.github.io/naomi-preview/assets/commercial-track.jpg</image:loc>
+      <image:title>Szynoprzewód magnetyczny i podświetlenie LED w biurze</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mshseve.github.io/naomi-preview/?lang=en</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mshseve.github.io/naomi-preview/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mshseve.github.io/naomi-preview/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mshseve.github.io/naomi-preview/?lang=ua"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mshseve.github.io/naomi-preview/"/>
+  </url>
+
+  <url>
+    <loc>https://mshseve.github.io/naomi-preview/?lang=ua</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mshseve.github.io/naomi-preview/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mshseve.github.io/naomi-preview/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mshseve.github.io/naomi-preview/?lang=ua"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mshseve.github.io/naomi-preview/"/>
+  </url>
+
+</urlset>
